@@ -28,7 +28,7 @@ export default function PokemonDetailsSkeleton({ className, ...props }: PokemonD
         {/* Avatar */}
         <div className="flex flex-col gap-4 sm:gap-10 items-center">
           {/* Image */}
-          <Skeleton className="size-72 rounded-full" />
+          <Skeleton className="size-40 sm:size-60 md:size-72 relative rounded-full" />
 
           {/* Elements */}
           <div className="flex flex-wrap gap-2 justify-center">
