@@ -1,3 +1,9 @@
-export default function Page({ params }: { params: { id: string } }) {
-  return <div>Pokemon Page {params.id}</div>;
+interface PageProps {
+  params: Promise<{ id: string }>;
+}
+
+export default async function Page({ params }: PageProps) {
+  const { id } = await params;
+
+  return <div>Pokemon Page {id}</div>;
 }

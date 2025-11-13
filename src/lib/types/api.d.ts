@@ -1,0 +1,11 @@
+/**
+ * The API response interface
+ * @param T - The type of the data
+ * @returns The API response
+ */
+declare interface IApiResponse<T> {
+  count: number; // The total number of items
+  next: string | null; // The URL to the next page
+  previous: string | null; // The URL to the previous page
+  results: T; // The data
+}
