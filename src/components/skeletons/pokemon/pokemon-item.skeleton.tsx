@@ -8,9 +8,9 @@ interface PokemonItemSkeletonProps extends React.ComponentProps<"div"> {
 
 export default function PokemonItemSkeleton({ className, ...props }: PokemonItemSkeletonProps) {
   return (
-    <div className={cn("border bg-white border-indigo-200 gap-4 flex flex-col rounded-md overflow-hidden p-4", className)} {...props}>
+    <div className={cn("border bg-white dark:bg-card border-indigo-200 dark:border-indigo-800 gap-4 flex flex-col rounded-md overflow-hidden p-4", className)} {...props}>
       {/* Image */}
-      <ItemHeader className="bg-gray-100 min-w-44 max-h-40  p-2 justify-center rounded-sm">
+      <ItemHeader className="bg-gray-100 dark:bg-gray-800 min-w-44 max-h-40  p-2 justify-center rounded-sm">
         <Skeleton className="w-full h-40" />
       </ItemHeader>
 

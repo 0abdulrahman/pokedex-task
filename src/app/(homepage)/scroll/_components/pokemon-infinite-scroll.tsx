@@ -28,7 +28,7 @@ function EmptyPokemonState() {
       />
 
       {/* Info */}
-      <p className="text-sm md:text-base border-b pb-2 border-black/5 text-center font-medium text-black my-6 italic">
+      <p className="text-sm md:text-base border-b pb-2 border-black/5 dark:border-white/10 text-center font-medium text-black dark:text-foreground my-6 italic">
         You have discovered all the Pokemon!
       </p>
     </div>
@@ -50,7 +50,7 @@ function ErrorPokemonState({ refetch }: { refetch: () => void }) {
 
       {/* Info */}
       <div className="flex flex-col items-center gap-2">
-        <p className="text-sm md:text-base border-b pb-2 border-black/5 text-center font-medium text-black italic">
+        <p className="text-sm md:text-base border-b pb-2 border-black/5 dark:border-white/10 text-center font-medium text-black dark:text-foreground italic">
           Unable to get Pokemon data.
         </p>
         <Button variant="ghost" size="sm" onClick={refetch}>
@@ -77,18 +77,26 @@ export default function PokemonInfiniteScroll() {
   }
 
   return (
-    <InfiniteScroll
-      className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 py-6"
-      dataLength={dataLength}
-      hasMore={hasNextPage}
-      next={fetchNextPage}
-      loader={<PokemonInfiniteScrollSkeleton />}
-      endMessage={<EmptyPokemonState />}>
-      {data?.pages.map((page, index) =>
-        page.results.map((pokemon, pokemonIndex) => (
-          <PokemonItem key={pokemon.url} pokemon={pokemon} index={index * POKEMON_PAGE_LIMIT + pokemonIndex} />
-        ))
-      )}
-    </InfiniteScroll>
+    <>
+      <InfiniteScroll
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 py-6"
+        dataLength={dataLength}
+        hasMore={hasNextPage}
+        next={fetchNextPage}
+        loader={<PokemonInfiniteScrollSkeleton />}
+        endMessage={<EmptyPokemonState />}>
+        {/* Pokemon List */}
+        {data?.pages.map((page, index) =>
+          page.results.map((pokemon, pokemonIndex) => (
+            <PokemonItem key={pokemon.url} pokemon={pokemon} index={index * POKEMON_PAGE_LIMIT + pokemonIndex} />
+          ))
+        )}
+      </InfiniteScroll>
+
+      {/* Status */}
+      <p className="text-sm text-gray-600 dark:text-gray-400  col-span-4 text-center py-4">
+        Showing <span className="font-medium">{dataLength}</span> of {data?.pages[0].count} Pokemon
+      </p>
+    </>
   );
 }

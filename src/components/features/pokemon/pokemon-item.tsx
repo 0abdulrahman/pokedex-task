@@ -19,18 +19,15 @@ export default function PokemonItem({ pokemon, index, className, ...props }: IPo
   return (
     <Item
       className={cn(
-        "border bg-white border-indigo-200 group rounded-md transition-all! hover:translate-y-2 hover:bg-white! duration-500",
+        "border bg-white dark:bg-card border-indigo-200 dark:border-indigo-800 group rounded-md transition-all! hover:translate-y-2 hover:bg-white dark:hover:bg-card duration-500",
         className
       )}
       key={pokemon.url}
       {...props}
       asChild>
-      <Link href={`/pokemon/${index + 1}`}>
+      <Link onMouseEnter={() => setRotation(Math.random() * 20 - 10)} onMouseLeave={() => setRotation(0)} href={`/pokemon/${index + 1}`}>
         {/* Image */}
-        <ItemHeader
-          onMouseEnter={() => setRotation(Math.random() * 20 - 10)}
-          onMouseLeave={() => setRotation(0)}
-          className="bg-gray-100 min-w-44 h-40 p-2 justify-center transition-colors group-hover:bg-indigo-200 rounded-sm">
+        <ItemHeader className="bg-gray-100 dark:bg-gray-800 min-w-44 h-40 p-2 justify-center transition-colors group-hover:bg-indigo-200 dark:group-hover:bg-indigo-800 rounded-sm">
           {pokemon.url && (
             <Image
               src={getPokemonImageUrl(pokemon.url)}

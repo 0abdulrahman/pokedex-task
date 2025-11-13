@@ -25,7 +25,7 @@ export default function ErrorFallback({ error, reset }: IErrorBoundaryProps) {
       {/* Info */}
       <div className="flex flex-col items-center gap-4">
         {/* Error Message */}
-        <p className="text-sm md:text-base border-b pb-2 border-black/5 text-center font-medium text-black italic">{errorMessage}</p>
+        <p className="text-sm md:text-base border-b pb-2 border-black/5 dark:border-white/10 text-center font-medium text-black dark:text-foreground italic">{errorMessage}</p>
 
         {/* Actions */}
         <div className="flex flex-col gap-1 w-28">

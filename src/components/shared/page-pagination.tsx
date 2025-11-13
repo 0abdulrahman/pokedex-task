@@ -108,7 +108,9 @@ export default function PagePagination({ count, className, ...props }: PagePagin
           <PaginationPrevious
             href={`${pathname}?page=${currentPage - 1}`}
             tabIndex={isFirstPage ? -1 : 0}
-            className={cn(isFirstPage && "pointer-events-none select-none opacity-50 text-gray-600 bg-white/75")}
+            className={cn(
+              isFirstPage && "pointer-events-none select-none opacity-50 text-gray-600 dark:text-gray-400 bg-white/75 dark:bg-card/75"
+            )}
           />
         </PaginationItem>
 

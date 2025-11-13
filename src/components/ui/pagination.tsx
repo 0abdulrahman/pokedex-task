@@ -72,7 +72,7 @@ function PaginationPrevious({ className, ...props }: React.ComponentProps<typeof
     <PaginationLink
       aria-label="Go to previous page"
       size="default"
-      className={cn("gap-1 sm:pl-2.5 bg-white sm:w-fit", className)}
+      className={cn("gap-1 sm:pl-2.5 bg-white dark:bg-card sm:w-fit", className)}
       {...props}>
       <ChevronLeftIcon />
       <span className="hidden sm:block">Previous</span>
@@ -82,7 +82,7 @@ function PaginationPrevious({ className, ...props }: React.ComponentProps<typeof
 
 function PaginationNext({ className, ...props }: React.ComponentProps<typeof PaginationLink>) {
   return (
-    <PaginationLink aria-label="Go to next page" size="default" className={cn("gap-1 sm:pr-2.5 bg-white sm:w-fit", className)} {...props}>
+    <PaginationLink aria-label="Go to next page" size="default" className={cn("gap-1 sm:pr-2.5 bg-white dark:bg-card sm:w-fit", className)} {...props}>
       <span className="hidden sm:block">Next</span>
       <ChevronRightIcon />
     </PaginationLink>

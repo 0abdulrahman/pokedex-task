@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import { POKEMON_PAGE_LIMIT } from "../constants/pokemon.constant";
 import { IPokemon, IPokemonList } from "../types/pokemon";
 
@@ -42,8 +43,10 @@ export async function getPokemonDetails(id: string) {
   // Simulate network delay, since the API is quite fast
   await new Promise((resolve) => setTimeout(resolve, 700));
 
-  if (!response.ok) {
-    throw new Error("Failed to fetch pokemon details");
+  if (!response.ok && response.status === 404) {
+    notFound();
+  } else if (!response.ok) {
+    throw new Error("Pokemon not found");
   }
 
   const data: IPokemon = await response.json();

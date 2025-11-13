@@ -24,7 +24,7 @@ export default function PokemonDetailsSkeleton({ className, ...props }: PokemonD
       </header>
 
       {/* Content */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 lg:gap-8 p-4 sm:p-6 lg:p-8 bg-white">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 lg:gap-8 p-4 sm:p-6 lg:p-8 bg-white dark:bg-card">
         {/* Avatar */}
         <div className="flex flex-col gap-4 sm:gap-10 items-center">
           {/* Image */}
@@ -40,7 +40,7 @@ export default function PokemonDetailsSkeleton({ className, ...props }: PokemonD
           {/* Characteristics */}
           <div className="grid grid-cols-2 gap-2 sm:gap-3 w-full">
             {[1, 2].map((i) => (
-              <div key={i} className="flex flex-col gap-2 bg-gray-50 items-center p-3 sm:p-4 rounded-md">
+              <div key={i} className="flex flex-col gap-2 bg-gray-50 dark:bg-gray-800/50 items-center p-3 sm:p-4 rounded-md">
                 {/* Title */}
                 <Skeleton className="h-4 w-16" />
 

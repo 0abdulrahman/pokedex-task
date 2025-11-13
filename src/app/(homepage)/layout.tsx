@@ -17,7 +17,7 @@ export default function HomeLayout({ children }: { children: React.ReactNode }) 
         </h1>
 
         {/* Description */}
-        <p className="font-medium text-gray-500 text-center mb-6">Discover and explore Pokemon with infinite scroll.</p>
+        <p className="font-medium text-gray-500 dark:text-gray-400 text-center mb-6">Discover and explore Pokemon with infinite scroll.</p>
 
         {/* Pagination options */}
         <ListDisplayOptions />

@@ -85,11 +85,11 @@ export default async function PokemonDetails({ id }: PokemonDetailsProps) {
       </header>
 
       {/* Content */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 lg:gap-8 p-4 sm:p-6 lg:p-8 bg-white">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 lg:gap-8 p-4 sm:p-6 lg:p-8 bg-white dark:bg-card">
         {/* Avatar */}
         <div className="flex flex-col gap-4 sm:gap-5 items-center">
           {/* Image */}
-          <div className="size-48 sm:size-64 md:size-80 relative before before:absolute before:inset-0 before:bg-gray-100 before:rounded-full before:scale-90">
+          <div className="size-48 sm:size-64 md:size-80 relative before before:absolute before:inset-0 before:bg-gray-100 dark:before:bg-gray-800 before:rounded-full before:scale-90">
             {pokemonImage && (
               <Image
                 priority
@@ -115,9 +115,9 @@ export default async function PokemonDetails({ id }: PokemonDetailsProps) {
           {/* Characteristics */}
           <div className="grid grid-cols-2 gap-2 sm:gap-3 w-full">
             {characteristics.map((characteristic) => (
-              <div key={characteristic.label} className="flex flex-col gap-1 bg-gray-50 items-center p-3 sm:p-4 rounded-md">
+              <div key={characteristic.label} className="flex flex-col gap-1 bg-gray-50 dark:bg-gray-800/50 items-center p-3 sm:p-4 rounded-md">
                 {/* Title */}
-                <p className="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm text-gray-500 font-medium">
+                <p className="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm text-gray-500 dark:text-gray-400 font-medium">
                   {characteristic.icon} {characteristic.label}
                 </p>
 
@@ -135,7 +135,7 @@ export default async function PokemonDetails({ id }: PokemonDetailsProps) {
           {/* Stats */}
           <div className="flex flex-col gap-3 sm:gap-4">
             {/* Title */}
-            <h2 className="text-xl sm:text-2xl font-bold">Base Stats</h2>
+            <h2 className="text-xl sm:text-2xl font-bold dark:text-foreground">Base Stats</h2>
 
             {/* Stats list */}
             <ul className="flex flex-col gap-2 sm:gap-3">
@@ -147,7 +147,7 @@ export default async function PokemonDetails({ id }: PokemonDetailsProps) {
                     <p className="text-sm sm:text-base font-medium capitalize">{stat.stat.name}</p>
 
                     {/* Value */}
-                    <span className="text-gray-500 font-medium text-xs sm:text-sm">{stat.base_stat}</span>
+                    <span className="text-gray-500 dark:text-gray-400 font-medium text-xs sm:text-sm">{stat.base_stat}</span>
                   </div>
 
                   {/* Effort */}
@@ -160,7 +160,7 @@ export default async function PokemonDetails({ id }: PokemonDetailsProps) {
           {/* Abilities */}
           <div className="flex flex-col gap-3 sm:gap-4">
             {/* Title */}
-            <h2 className="text-xl sm:text-2xl font-bold">Abilities</h2>
+            <h2 className="text-xl sm:text-2xl font-bold dark:text-foreground">Abilities</h2>
 
             {/* Abilities list */}
             <div className="flex flex-wrap gap-1.5">
@@ -181,10 +181,10 @@ export default async function PokemonDetails({ id }: PokemonDetailsProps) {
           {/* Base Experience */}
           <div className="flex flex-col gap-1 sm:gap-1.5">
             {/* Title */}
-            <h2 className="text-xl sm:text-2xl font-bold">Base Experience</h2>
+            <h2 className="text-xl sm:text-2xl font-bold dark:text-foreground">Base Experience</h2>
 
             {/* Base Experience value */}
-            <p className="text-purple-600 text-2xl sm:text-3xl font-bold">{pokemonDetails.base_experience} XP</p>
+            <p className="text-purple-600 dark:text-purple-400 text-2xl sm:text-3xl font-bold">{pokemonDetails.base_experience} XP</p>
           </div>
         </div>
       </div>
