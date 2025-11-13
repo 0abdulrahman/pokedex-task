@@ -1,8 +1,81 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🎮 Pokédex
 
-## Getting Started
+A modern, responsive Pokédex application built with Next.js that allows you to discover and explore Pokemon with beautiful UI and smooth animations.
 
-First, run the development server:
+## 🌐 Live Demo
+
+Experience the application live without installing anything:
+
+🔗 **[Try the Live Demo →](https://pokedex-task-lac.vercel.app/)**
+
+_This is a fully functional live deployment of the application._
+
+---
+
+## ✨ Features
+
+- 🔍 **Browse Pokemon** - View a comprehensive list of Pokemon with pagination
+- ♾️ **Infinite Scroll** - Alternative view mode with infinite scrolling
+- 📱 **Responsive Design** - Fully responsive layout that works on all devices
+- 🌙 **Dark Mode** - Beautiful dark mode support with system preference detection
+- 🎨 **Modern UI** - Clean, polished interface with smooth animations
+- ⚡ **Fast Performance** - Optimized with Next.js App Router and React Query
+- 🔄 **Real-time Updates** - Smooth transitions and loading states
+- 📊 **Detailed Stats** - View comprehensive Pokemon details including:
+  - Base stats with progress bars
+  - Abilities (including hidden abilities)
+  - Type information
+  - Height and weight
+  - Base experience
+- 🎯 **Scroll to Top** - Convenient scroll-to-top button with smooth animations
+- 🎭 **Theme Switcher** - Easy theme switching between light, dark, and system
+
+## 🛠️ Tech Stack
+
+- **Framework**: [Next.js 16](https://nextjs.org/) (App Router)
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS v4
+- **UI Components**: Radix UI primitives
+- **State Management**: TanStack Query (React Query)
+- **Icons**: Lucide React
+- **Theme**: next-themes
+- **Animations**: Custom CSS animations
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js 18+
+- npm, yarn, pnpm, or bun
+
+### Installation
+
+1. Clone the repository:
+
+```bash
+git clone <your-repo-url>
+cd pokemon
+```
+
+2. Install dependencies:
+
+```bash
+npm install
+# or
+yarn install
+# or
+pnpm install
+```
+
+3. Set up environment variables:
+   Create a `.env.local` file in the root directory:
+
+```env
+API=https://pokeapi.co/api/v2
+NEXT_PUBLIC_APP_URL=http://localhost:3000
+```
+
+4. Run the development server:
 
 ```bash
 npm run dev
@@ -14,23 +87,112 @@ pnpm dev
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+5. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 📜 Available Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm run start` - Start production server
+- `npm run lint` - Run ESLint
 
-## Learn More
+## 📁 Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+pokemon/
+├── src/
+│   ├── app/                    # Next.js App Router pages
+│   │   ├── (homepage)/         # Homepage routes
+│   │   │   ├── (controls)/    # Paginated view
+│   │   │   └── scroll/        # Infinite scroll view
+│   │   └── pokemon/[id]/      # Pokemon detail pages
+│   ├── components/
+│   │   ├── features/          # Feature components
+│   │   ├── layout/            # Layout components
+│   │   ├── shared/            # Shared components
+│   │   ├── skeletons/         # Loading skeletons
+│   │   └── ui/                # UI primitives
+│   ├── hooks/                 # Custom React hooks
+│   ├── lib/                   # Utilities and services
+│   │   ├── constants/         # App constants
+│   │   ├── services/          # API services
+│   │   ├── types/             # TypeScript types
+│   │   └── utils/             # Helper functions
+│   └── providers/             # React providers
+└── public/                     # Static assets
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🎨 Features in Detail
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### View Modes
 
-## Deploy on Vercel
+- **Pagination Mode**: Browse Pokemon with traditional pagination controls
+- **Infinite Scroll Mode**: Continuously load Pokemon as you scroll
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Pokemon Details
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Each Pokemon detail page includes:
+
+- High-quality official artwork
+- Type badges with color coding
+- Base statistics with visual progress bars
+- Abilities list (including hidden abilities)
+- Physical characteristics (height & weight)
+- Base experience points
+
+### User Experience
+
+- Smooth page transitions
+- Loading skeletons for better perceived performance
+- Error boundaries with retry functionality
+- 404 page for invalid routes
+- Scroll-to-top button for easy navigation
+- Theme persistence across sessions
+
+## 🚢 Deploy Your Own Instance
+
+If you want to deploy your own instance of this application, follow these steps:
+
+### Deploy on Vercel
+
+The easiest way to deploy this Next.js app is using [Vercel](https://vercel.com):
+
+1. Push your code to GitHub
+2. Import your repository on Vercel
+3. Add your environment variables
+4. Deploy!
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new)
+
+### Other Platforms
+
+This Next.js app can be deployed on any platform that supports Node.js:
+
+- Netlify
+- AWS Amplify
+- Railway
+- Render
+- DigitalOcean App Platform
+
+## 📝 API
+
+This project uses the [PokéAPI](https://pokeapi.co/) - a free, open-source RESTful API for Pokemon data.
+
+## 🤝 Contributing
+
+Contributions, issues, and feature requests are welcome! Feel free to check the [issues page](../../issues).
+
+## 📄 License
+
+This project is open source and available under the [MIT License](LICENSE).
+
+## 🙏 Acknowledgments
+
+- [PokéAPI](https://pokeapi.co/) for providing the Pokemon data
+- [Next.js](https://nextjs.org/) team for the amazing framework
+- [Vercel](https://vercel.com/) for hosting and deployment
+- All the open-source contributors whose packages made this possible
+
+---
+
+Made with ❤️ using Next.js and TypeScript
