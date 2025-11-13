@@ -9,8 +9,8 @@ export const metadata: Metadata = {
 
 export default function HomeLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="bg-linear-to-br from-indigo-100 to-indigo-200 p-4 md:p-10 dark:from-gray-950 dark:to-indigo-950 min-h-screen">
-      <main className="container">
+    <main className="bg-linear-to-br from-indigo-100 to-indigo-200 p-4 md:p-10 dark:from-gray-950 dark:to-indigo-950 min-h-screen">
+      <div className="container">
         {/* Headline */}
         <h1 className="text-4xl font-bold flex items-center gap-2 justify-center mb-3">
           <Zap className="animate-pulse text-yellow-500 size-7" /> Pokédex
@@ -24,7 +24,7 @@ export default function HomeLayout({ children }: { children: React.ReactNode }) 
 
         {/* Content */}
         {children}
-      </main>
-    </div>
+      </div>
+    </main>
   );
 }

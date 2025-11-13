@@ -41,6 +41,7 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+  --animate-scale: scale 3s ease-in-out infinite;
 }
 
 :root {
@@ -112,12 +113,37 @@
   --sidebar-ring: oklch(0.551 0.027 264.364);
 }
 
+@keyframes scale {
+  0%,
+  100% {
+    transform: scale(1);
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.1));
+    -webkit-filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.1));
+  }
+  50% {
+    transform: scale(1.2);
+    -webkit-transform: scale(1.2);
+    -moz-transform: scale(1.2);
+    -ms-transform: scale(1.2);
+    -o-transform: scale(1.2);
+    filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.2)) drop-shadow(0 4px 12px rgba(0, 0, 0, 0.15));
+    -webkit-filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.2)) drop-shadow(0 4px 12px rgba(0, 0, 0, 0.15));
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .animate-scale {
+    animation: var(--animate-scale);
+    -webkit-animation: var(--animate-scale);
   }
 }
 

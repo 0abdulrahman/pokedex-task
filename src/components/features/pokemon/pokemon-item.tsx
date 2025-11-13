@@ -25,7 +25,7 @@ export default function PokemonItem({ pokemon, index, className, ...props }: IPo
       key={pokemon.url}
       {...props}
       asChild>
-      <Link href={`/pokemon/${index}`}>
+      <Link href={`/pokemon/${index + 1}`}>
         {/* Image */}
         <ItemHeader
           onMouseEnter={() => setRotation(Math.random() * 20 - 10)}

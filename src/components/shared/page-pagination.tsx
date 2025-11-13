@@ -7,7 +7,6 @@ import {
   PaginationLink,
   PaginationPrevious,
   PaginationNext,
-  PaginationCurrent,
   PaginationEllipsis,
 } from "@/components/ui/pagination";
 import { usePathname, useSearchParams } from "next/navigation";
@@ -78,13 +77,9 @@ const generatePages = (totalPages: number, currentPage: number, pathname: string
 
     return (
       <PaginationItem key={page}>
-        {page === currentPage ? (
-          <PaginationCurrent>{page}</PaginationCurrent>
-        ) : (
-          <PaginationLink href={`${pathname}?page=${page}`} isActive={page === currentPage}>
-            {page}
-          </PaginationLink>
-        )}
+        <PaginationLink href={`${pathname}?page=${page}`} isActive={page === currentPage}>
+          {page}
+        </PaginationLink>
       </PaginationItem>
     );
   });

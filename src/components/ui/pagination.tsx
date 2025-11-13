@@ -3,6 +3,7 @@ import { ChevronLeftIcon, ChevronRightIcon, MoreHorizontalIcon } from "lucide-re
 
 import { cn } from "@/lib/utils/tailwind-merge";
 import { Button, buttonVariants } from "@/components/ui/button";
+import Link from "next/link";
 
 function Pagination({ className, ...props }: React.ComponentProps<"nav">) {
   return (
@@ -17,7 +18,7 @@ function Pagination({ className, ...props }: React.ComponentProps<"nav">) {
 }
 
 function PaginationContent({ className, ...props }: React.ComponentProps<"ul">) {
-  return <ul data-slot="pagination-content" className={cn("flex flex-row items-center gap-2", className)} {...props} />;
+  return <ul data-slot="pagination-content" className={cn("flex flex-row items-center gap-1 sm:gap-2", className)} {...props} />;
 }
 
 function PaginationItem({ ...props }: React.ComponentProps<"li">) {
@@ -27,20 +28,38 @@ function PaginationItem({ ...props }: React.ComponentProps<"li">) {
 type PaginationLinkProps = {
   isActive?: boolean;
 } & Pick<React.ComponentProps<typeof Button>, "size"> &
-  React.ComponentProps<"a">;
+  React.ComponentProps<typeof Link>;
 
 function PaginationLink({ className, isActive, size = "icon", ...props }: PaginationLinkProps) {
+  if (isActive) {
+    return (
+      <span
+        aria-label="Current page"
+        tabIndex={-1}
+        className={cn(
+          buttonVariants({
+            variant: "default",
+            size,
+          }),
+          "pointer-events-none select-none cursor-not-allowed h-8 w-7 text-xs sm:w-8 sm:text-sm",
+          className
+        )}
+        {...props}
+      />
+    );
+  }
+
   return (
-    <a
+    <Link
       aria-current={isActive ? "page" : undefined}
       data-slot="pagination-link"
       data-active={isActive}
       className={cn(
         buttonVariants({
-          variant: isActive ? "outline" : "ghost",
+          variant: "secondary",
           size,
         }),
-        "bg-white size-8",
+        "h-8 w-7 text-xs sm:w-8 sm:text-sm",
         className
       )}
       {...props}
@@ -53,7 +72,7 @@ function PaginationPrevious({ className, ...props }: React.ComponentProps<typeof
     <PaginationLink
       aria-label="Go to previous page"
       size="default"
-      className={cn("gap-1 px-2.5 sm:pl-2.5 bg-white h-8 w-fit", className)}
+      className={cn("gap-1 sm:pl-2.5 bg-white sm:w-fit", className)}
       {...props}>
       <ChevronLeftIcon />
       <span className="hidden sm:block">Previous</span>
@@ -63,45 +82,20 @@ function PaginationPrevious({ className, ...props }: React.ComponentProps<typeof
 
 function PaginationNext({ className, ...props }: React.ComponentProps<typeof PaginationLink>) {
   return (
-    <PaginationLink
-      aria-label="Go to next page"
-      size="default"
-      className={cn("gap-1 px-2.5 sm:pr-2.5 bg-white h-8 w-fit", className)}
-      {...props}>
+    <PaginationLink aria-label="Go to next page" size="default" className={cn("gap-1 sm:pr-2.5 bg-white sm:w-fit", className)} {...props}>
       <span className="hidden sm:block">Next</span>
       <ChevronRightIcon />
     </PaginationLink>
   );
 }
 
-function PaginationCurrent({ className, ...props }: React.ComponentProps<typeof PaginationLink>) {
-  return (
-    <PaginationLink
-      aria-label="Current page"
-      size="default"
-      tabIndex={-1}
-      className={cn("text-primary-foreground bg-primary pointer-events-none select-none cursor-not-allowed", className)}
-      {...props}
-    />
-  );
-}
-
 function PaginationEllipsis({ className, ...props }: React.ComponentProps<"span">) {
   return (
-    <span aria-hidden data-slot="pagination-ellipsis" className={cn("flex items-center justify-center h-8 w-6", className)} {...props}>
-      <MoreHorizontalIcon className="size-4" />
+    <span aria-hidden data-slot="pagination-ellipsis" className={cn("flex items-center justify-center h-8 sm:w-6", className)} {...props}>
+      <MoreHorizontalIcon className="size-3 sm:size-4" />
       <span className="sr-only">More pages</span>
     </span>
   );
 }
 
-export {
-  Pagination,
-  PaginationContent,
-  PaginationLink,
-  PaginationItem,
-  PaginationPrevious,
-  PaginationNext,
-  PaginationCurrent,
-  PaginationEllipsis,
-};
+export { Pagination, PaginationContent, PaginationLink, PaginationItem, PaginationPrevious, PaginationNext, PaginationEllipsis };

@@ -1,5 +1,5 @@
 import { POKEMON_PAGE_LIMIT } from "../constants/pokemon.constant";
-import { IPokemonList } from "../types/pokemon";
+import { IPokemon, IPokemonList } from "../types/pokemon";
 
 /**
  * Get the pokemon data from the API
@@ -26,7 +26,27 @@ export async function getPokemon(searchParams: URLSearchParams) {
     throw new Error("Failed to fetch pokemon");
   }
 
-  const data: IApiResponse<IPokemonList> = await response.json();
+  const data: IPaginatedApiResponse<IPokemonList> = await response.json();
+
+  return data;
+}
+
+/**
+ * Get the pokemon details from the API
+ * @param id - The ID of the pokemon
+ * @returns The pokemon details
+ */
+export async function getPokemonDetails(id: string) {
+  const response = await fetch(`${process.env.API}/pokemon/${id}`);
+
+  // Simulate network delay, since the API is quite fast
+  await new Promise((resolve) => setTimeout(resolve, 700));
+
+  if (!response.ok) {
+    throw new Error("Failed to fetch pokemon details");
+  }
+
+  const data: IPokemon = await response.json();
 
   return data;
 }

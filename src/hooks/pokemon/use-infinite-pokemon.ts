@@ -3,7 +3,7 @@ import { IPokemonList } from "@/lib/types/pokemon";
 import { useInfiniteQuery } from "@tanstack/react-query";
 
 /**
- * Fetches the pokemon data using infinite query
+ * Fetches the pokemon data using infinite query from the route handler
  * @returns The pokemon data
  */
 export default function useInfinitePokemon() {
@@ -16,7 +16,7 @@ export default function useInfinitePokemon() {
         throw new Error("Failed to fetch pokemon");
       }
 
-      const data: IApiResponse<IPokemonList> = await response.json();
+      const data: IPaginatedApiResponse<IPokemonList> = await response.json();
 
       return data;
     },
@@ -31,6 +31,5 @@ export default function useInfinitePokemon() {
       return lastPageParam + 1;
     },
     initialPageParam: 1,
-    retry: 0,
   });
 }

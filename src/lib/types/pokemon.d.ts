@@ -109,6 +109,7 @@ export interface IPokemonType {
 
 export interface IPokemon {
   abilities: IPokemonAbility[];
+  height: number;
   base_experience: number;
   cries: IPokemonCries;
   forms: IPokemonForm[];
